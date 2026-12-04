@@ -1,0 +1,660 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SlayFirst | Book Your Moment</title>
+
+  <style>
+    :root {
+      --background: #f8f5f1;
+      --surface: #ffffff;
+      --text: #292521;
+      --muted: #817970;
+      --accent: #9b705f;
+      --accent-dark: #765040;
+      --border: #e9e1da;
+      --success: #28734e;
+      --danger: #b74747;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 55px 20px 35px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(35px, 5vw, 54px);
+      margin: 12px 0;
+      font-weight: normal;
+    }
+
+    .hero p {
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 15px 20px 65px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 27px;
+      margin-bottom: 22px;
+    }
+
+    .panel h2 {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: normal;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 23px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin: 17px 0 7px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #d9b8a7;
+      border-color: var(--accent);
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .slot {
+      padding: 11px 5px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .slot:hover, .slot.selected {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .primary-button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .primary-button:hover {
+      background: var(--accent-dark);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .service-card, .booking-card {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-card:last-child, .booking-card:last-child {
+      border-bottom: none;
+    }
+
+    .service-name, .booking-name {
+      font-weight: bold;
+    }
+
+    .service-details, .booking-details {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .price {
+      color: var(--accent-dark);
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .booking-card {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .cancel-button {
+      padding: 8px 11px;
+      background: white;
+      border: 1px solid #e8caca;
+      color: var(--danger);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .cancel-button:hover {
+      background: #fff3f3;
+    }
+
+    .message {
+      font-size: 13px;
+      margin-top: 12px;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .message.error {
+      color: var(--danger);
+    }
+
+    .message.success {
+      color: var(--success);
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 15px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid var(--border);
+      background: white;
+    }
+
+    @media (max-width: 750px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 17px 5%;
+      }
+
+      .panel {
+        padding: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">Slay<span>First.</span></div>
+    <p>You booked. We keep your spot.</p>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Your beauty, your time</div>
+    <h1>Book your moment.</h1>
+    <p>Choose your service, select a time and leave the rest to us.</p>
+  </section>
+
+  <main>
+    <div class="layout">
+
+      <section class="panel">
+        <h2>Make a booking</h2>
+        <p class="subtitle">Your next appointment starts here.</p>
+
+        <form id="bookingForm">
+          <label for="customerName">Your full name</label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="Enter your name"
+            required
+            minlength="2"
+          >
+
+          <label for="serviceSelect">Choose a service</label>
+          <select id="serviceSelect" required>
+            <option value="">Loading services...</option>
+          </select>
+
+          <label for="dateInput">Choose your date</label>
+          <input type="date" id="dateInput" required>
+
+          <label>Available appointment times</label>
+          <div id="slots" class="slots">
+            <p class="empty">Choose a service and date first.</p>
+          </div>
+
+          <p id="bookingMessage" class="message" role="status"></p>
+
+          <button type="submit" id="bookButton" class="primary-button">
+            Confirm my booking
+          </button>
+        </form>
+      </section>
+
+      <div>
+        <section class="panel">
+          <h2>Our services</h2>
+          <p class="subtitle">Find the right treatment for you.</p>
+          <div id="servicesList">
+            <p class="empty">Loading salon services...</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Appointments</h2>
+          <p class="subtitle">Confirmed bookings for your selected date.</p>
+          <div id="bookingsList">
+            <p class="empty">Choose a date to view appointments.</p>
+          </div>
+          <p id="appointmentsMessage" class="message" role="status"></p>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    SlayFirst Salon Booking System · Powered by our appointment API
+  </footer>
+
+  <script>
+    const serviceSelect = document.getElementById('serviceSelect');
+    const dateInput = document.getElementById('dateInput');
+    const slotsContainer = document.getElementById('slots');
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingMessage = document.getElementById('bookingMessage');
+    const bookingsList = document.getElementById('bookingsList');
+    const servicesList = document.getElementById('servicesList');
+    const bookButton = document.getElementById('bookButton');
+
+    let services = [];
+    let selectedTime = '';
+
+    // Format a date using the user's local calendar date.
+    function formatLocalDate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+
+      return `${year}-${month}-${day}`;
+    }
+
+    // Display a message to the user.
+    function showMessage(element, message, type = '') {
+      element.textContent = message;
+      element.className = `message ${type}`;
+    }
+
+    // Make API requests and handle server errors.
+    async function apiRequest(url, options = {}) {
+      const response = await fetch(url, options);
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Something went wrong.');
+      }
+
+      return result;
+    }
+
+    // Load actual services from the API.
+    async function loadServices() {
+      try {
+        const result = await apiRequest('/services');
+
+        services = result.data;
+
+        serviceSelect.innerHTML = '<option value="">Select a service</option>';
+
+        services.forEach((service) => {
+          const option = document.createElement('option');
+          option.value = service.id;
+          option.textContent = service.name;
+          serviceSelect.appendChild(option);
+        });
+
+        servicesList.replaceChildren();
+
+        services.forEach((service) => {
+          const card = document.createElement('div');
+          card.className = 'service-card';
+
+          const name = document.createElement('div');
+          name.className = 'service-name';
+          name.textContent = service.name;
+
+          const details = document.createElement('div');
+          details.className = 'service-details';
+          details.textContent = `${service.durationMinutes} minutes`;
+
+          const price = document.createElement('div');
+          price.className = 'price';
+          price.textContent = `R${Number(service.price).toFixed(2)}`;
+
+          card.append(name, details, price);
+          servicesList.appendChild(card);
+        });
+
+      } catch (error) {
+        serviceSelect.innerHTML = '<option value="">Services unavailable</option>';
+        servicesList.textContent = error.message;
+      }
+    }
+
+    // Load available appointment times from the API.
+    async function loadAvailability() {
+      selectedTime = '';
+      slotsContainer.replaceChildren();
+
+      const serviceId = serviceSelect.value;
+      const date = dateInput.value;
+
+      if (!serviceId || !date) {
+        slotsContainer.textContent = 'Choose a service and date first.';
+        return;
+      }
+
+      slotsContainer.textContent = 'Checking available times...';
+
+      try {
+        const result = await apiRequest(
+          `/availability?date=${encodeURIComponent(date)}&serviceId=${encodeURIComponent(serviceId)}`
+        );
+
+        slotsContainer.replaceChildren();
+
+        if (result.data.length === 0) {
+          slotsContainer.textContent = 'No available appointments for this date.';
+          return;
+        }
+
+        result.data.forEach((slot) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'slot';
+          button.textContent = slot.startTime;
+
+          button.addEventListener('click', () => {
+            selectedTime = slot.startTime;
+
+            document.querySelectorAll('.slot').forEach((item) => {
+              item.classList.remove('selected');
+            });
+
+            button.classList.add('selected');
+          });
+
+          slotsContainer.appendChild(button);
+        });
+
+      } catch (error) {
+        slotsContainer.textContent = error.message;
+      }
+    }
+
+    // Load confirmed bookings for the selected date.
+    async function loadBookings() {
+      const date = dateInput.value;
+
+      if (!date) return;
+
+      bookingsList.textContent = 'Loading appointments...';
+
+      try {
+        const result = await apiRequest(
+          `/bookings?date=${encodeURIComponent(date)}`
+        );
+
+        bookingsList.replaceChildren();
+
+        if (result.data.length === 0) {
+          bookingsList.textContent = 'No confirmed appointments for this date.';
+          return;
+        }
+
+        result.data.forEach((booking) => {
+          const service = services.find(
+            (item) => item.id === booking.serviceId
+          );
+
+          const card = document.createElement('div');
+          card.className = 'booking-card';
+
+          const details = document.createElement('div');
+
+          const name = document.createElement('div');
+          name.className = 'booking-name';
+          name.textContent = booking.customerName;
+
+          const description = document.createElement('div');
+          description.className = 'booking-details';
+          description.textContent =
+            `${service ? service.name : 'Salon service'} · ${booking.time}`;
+
+          details.append(name, description);
+
+          const cancelButton = document.createElement('button');
+          cancelButton.type = 'button';
+          cancelButton.className = 'cancel-button';
+          cancelButton.textContent = 'Cancel';
+
+          cancelButton.addEventListener('click', async () => {
+            const confirmed = window.confirm(
+              `Cancel the appointment for ${booking.customerName}?`
+            );
+
+            if (!confirmed) return;
+
+            cancelButton.disabled = true;
+
+            try {
+              await apiRequest(`/bookings/${booking.id}`, {
+                method: 'DELETE'
+              });
+
+              showMessage(
+                document.getElementById('appointmentsMessage'),
+                'Appointment cancelled successfully.',
+                'success'
+              );
+
+              await loadBookings();
+              await loadAvailability();
+
+            } catch (error) {
+              cancelButton.disabled = false;
+              showMessage(
+                document.getElementById('appointmentsMessage'),
+                error.message,
+                'error'
+              );
+            }
+          });
+
+          card.append(details, cancelButton);
+          bookingsList.appendChild(card);
+        });
+
+      } catch (error) {
+        bookingsList.textContent = error.message;
+      }
+    }
+
+    // Create a booking using the real API.
+    bookingForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const customerName = document.getElementById('customerName').value.trim();
+      const serviceId = Number(serviceSelect.value);
+      const date = dateInput.value;
+
+      if (!customerName || !serviceId || !date || !selectedTime) {
+        showMessage(
+          bookingMessage,
+          'Please complete all fields and select an appointment time.',
+          'error'
+        );
+        return;
+      }
+
+      bookButton.disabled = true;
+      bookButton.textContent = 'Creating booking...';
+
+      try {
+        const result = await apiRequest('/bookings', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            customerName,
+            serviceId,
+            date,
+            time: selectedTime
+          })
+        });
+
+        showMessage(
+          bookingMessage,
+          `Booking confirmed! Your booking reference is #${result.data.id}.`,
+          'success'
+        );
+
+        document.getElementById('customerName').value = '';
+        selectedTime = '';
+
+        await loadAvailability();
+        await loadBookings();
+
+      } catch (error) {
+        showMessage(bookingMessage, error.message, 'error');
+        await loadAvailability();
+      } finally {
+        bookButton.disabled = false;
+        bookButton.textContent = 'Confirm my booking';
+      }
+    });
+
+    // Refresh data when the service or date changes.
+    serviceSelect.addEventListener('change', loadAvailability);
+
+    dateInput.addEventListener('change', () => {
+      loadAvailability();
+      loadBookings();
+      showMessage(bookingMessage, '');
+      showMessage(document.getElementById('appointmentsMessage'), '');
+    });
+
+    // Set the initial date to tomorrow.
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    dateInput.min = formatLocalDate(new Date());
+    dateInput.value = formatLocalDate(tomorrow);
+
+    // Start the page.
+    async function initialisePage() {
+      await loadServices();
+      await loadAvailability();
+      await loadBookings();
+    }
+
+    initialisePage();
+  </script>
+</body>
+</html>
