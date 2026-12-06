@@ -2,6 +2,8 @@
 
 **You booked. We keep your spot.**
 
+[![SlayFirst CI](https://github.com/PatiencePhakathi/slayfirst-api/actions/workflows/ci.yml/badge.svg)](https://github.com/PatiencePhakathi/slayfirst-api/actions/workflows/ci.yml)
+
 SlayFirst is a RESTful appointment booking and management API developed for a hair and beauty salon. It provides a structured way to manage salon services, appointment availability and customer bookings.
 
 The project addresses a common challenge faced by small businesses: managing appointments manually through platforms such as WhatsApp, which can lead to scheduling conflicts, double bookings and administrative difficulties.
@@ -17,6 +19,8 @@ The project addresses a common challenge faced by small businesses: managing app
 
 ## Technology Stack
 
+## Technology Stack
+
 | Technology | Purpose |
 |---|---|
 | Node.js | JavaScript runtime |
@@ -25,7 +29,11 @@ The project addresses a common challenge faced by small businesses: managing app
 | JavaScript | Backend programming language |
 | Jest | Automated testing |
 | Supertest | API endpoint testing |
+| Swagger UI | Interactive API documentation |
+| Swagger JSDoc | API documentation configuration |
+| Docker | Application containerisation |
 | Git & GitHub | Version control |
+| GitHub Actions | Continuous Integration (CI) |
 
 ## Features
 
@@ -112,13 +120,29 @@ The API validates booking information and prevents:
 ```text
 slayfirst-api/
 │
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── config/
+│   └── swagger.js
+│
+├── data/
+│   └── .gitkeep
+│
+├── docs/
+│   ├── design.md
+│   └── test-log.md
+│
+├── public/
+│   └── index.html
+│
 ├── src/
 │   ├── controllers/
+│   ├── database/
+│   ├── models/
 │   ├── routes/
 │   ├── services/
-│   ├── models/
-│   ├── database/
-│   ├── middleware/
 │   ├── utils/
 │   ├── app.js
 │   └── server.js
@@ -126,12 +150,9 @@ slayfirst-api/
 ├── tests/
 │   └── booking.test.js
 │
-├── docs/
-│
-├── data/
-│   └── .gitkeep
-│
+├── .dockerignore
 ├── .gitignore
+├── Dockerfile
 ├── package.json
 ├── package-lock.json
 └── README.md
@@ -188,6 +209,68 @@ Open another terminal and run:
 ```bash
 npm test
 ```
+## Running with Docker
+
+SlayFirst can also be run inside a Docker container.
+
+### Prerequisites
+
+- Docker Desktop installed and running.
+
+### 1. Build the Docker image
+
+```bash
+docker build -t slayfirst-api .
+```
+
+### 2. Start the Docker container
+
+```bash
+docker run -d \
+  --name slayfirst-container \
+  -p 3001:3000 \
+  -v slayfirst-data:/app/data \
+  slayfirst-api
+```
+
+The Docker volume `slayfirst-data` provides persistent storage for the SQLite database.
+
+### 3. Access the API
+
+The API is available at:
+
+`http://localhost:3001`
+
+Swagger API documentation is available at:
+
+`http://localhost:3001/api-docs`
+
+### 4. View the running container
+
+```bash
+docker ps
+```
+
+### 5. Stop the container
+
+```bash
+docker stop slayfirst-container
+```
+
+### 6. Remove the container
+
+```bash
+docker rm slayfirst-container
+```
+
+Removing the container does not remove the persistent database volume.
+
+## Project Documentation
+
+Additional project documentation is available in the `docs` folder:
+
+- [System Design](docs/design.md) – System architecture, API endpoints, database design, and booking flow.
+- [Test Log](docs/test-log.md) – Automated and manual testing results, including Docker and Swagger testing.
 
 ## Automated Testing
 
