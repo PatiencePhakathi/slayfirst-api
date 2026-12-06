@@ -63,9 +63,28 @@ router.post('/', bookingController.createBooking);
  *         schema:
  *           type: integer
  *         description: Booking ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - date
+ *               - time
+ *             properties:
+ *               date:
+ *                 type: string
+ *                 format: date
+ *                 example: '2026-12-08'
+ *               time:
+ *                 type: string
+ *                 example: '14:00'
  *     responses:
  *       200:
  *         description: Booking rescheduled successfully
+ *       400:
+ *         description: Invalid date, time or unavailable slot
  *       404:
  *         description: Booking not found
  */
