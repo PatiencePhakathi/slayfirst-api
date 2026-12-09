@@ -184,4 +184,84 @@ test('DELETE /bookings/:id should cancel a booking', async () => {
     expect(response.body.data.length).toBeGreaterThan(0);
   });
 
+ test('POST /bookings should reject a missing customer name', async () => {
+  const response = await request(app)
+    .post('/bookings')
+    .send({
+      serviceId: 1,
+      date: bookingDate,
+      time: '10:00'
+    });
+
+  expect(response.statusCode).toBe(400);
+  expect(response.body.success).toBe(false);
+  expect(response.body.error).toBe('Please provide a valid customer name.');
+});
+
+test('POST /bookings should reject a non-existent service', async () => {
+  const response = await request(app)
+    .post('/bookings')
+    .send({
+      customerName: 'Test Customer',
+      serviceId: 999,
+      date: bookingDate,
+      time: '10:00'
+    });
+
+  expect(response.statusCode).toBe(404);
+  expect(response.body.success).toBe(false);
+  expect(response.body.error).toBe('Service not found.');
+});
+
+test('POST /bookings should reject bookings outside operating hours', async () => {
+  const response = await request(app)
+    .post('/bookings')
+    .send({
+      customerName: 'Test Customer',
+      serviceId: 1,
+      date: bookingDate,
+      time: '16:00'
+    });
+
+  expect(response.statusCode).toBe(400);
+  expect(response.body.success).toBe(false);
+  expect(response.body.error).toBe(
+    'The booking must fit within the salon operating hours.'
+  );
+});
+
+test('PUT /bookings/:id should reject rescheduling into an occupied time slot', async () => {
+  const firstBooking = await request(app)
+    .post('/bookings')
+    .send({
+      customerName: 'Customer One',
+      serviceId: 1,
+      date: bookingDate,
+      time: '10:00'
+    });
+
+  const secondBooking = await request(app)
+    .post('/bookings')
+    .send({
+      customerName: 'Customer Two',
+      serviceId: 1,
+      date: bookingDate,
+      time: '12:00'
+    });
+
+  expect(firstBooking.statusCode).toBe(201);
+  expect(secondBooking.statusCode).toBe(201);
+
+  const response = await request(app)
+    .put(`/bookings/${secondBooking.body.data.id}`)
+    .send({
+      date: bookingDate,
+      time: '10:30'
+    });
+
+  expect(response.statusCode).toBe(409);
+  expect(response.body.success).toBe(false);
+  expect(response.body.error).toBe('This time slot is already booked.');
+});
+
 });
