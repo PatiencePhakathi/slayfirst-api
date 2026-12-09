@@ -30,6 +30,10 @@ The following tests were executed using `npm test`.
 | 6 | PUT `/bookings/:id` | Successfully reschedule a booking | PASS |
 | 7 | DELETE `/bookings/:id` | Successfully cancel a booking | PASS |
 | 8 | GET `/availability` | Return available appointment slots | PASS |
+| 9 | POST /bookings with missing customer name | Reject invalid booking (HTTP 400) | PASS |
+| 10 | POST /bookings with non-existent service | Reject invalid service (HTTP 404) | PASS |
+| 11 | POST /bookings outside operating hours | Reject booking outside operating hours (HTTP 400) | PASS |
+| 12 | PUT /bookings/:id into an occupied slot | Reject conflicting reschedule (HTTP 409) | PASS |
 
 ## 4. Test Execution Summary
 
@@ -42,7 +46,7 @@ npm test
 **Latest recorded result:**
 
 - Test suites: 1 passed
-- Tests: 8 passed
+- Tests: 12 passed
 - Tests failed: 0
 - Snapshots: 0
 
@@ -50,7 +54,7 @@ npm test
 
 ## 5. Automated Testing Conclusion
 
-The eight automated tests passed successfully. The results demonstrate that the core SlayFirst API functionality is working, including service retrieval, booking creation, availability checking, rescheduling and cancellation.
+All twelve automated tests passed successfully. The results demonstrate that the SlayFirst API correctly handles service retrieval, booking creation, availability, booking validation, prevention of conflicting appointments, rescheduling and cancellation.
 
 ## 6. Manual API Testing – Docker and Swagger
 
@@ -88,9 +92,10 @@ The eight automated tests passed successfully. The results demonstrate that the 
 
 All six API endpoints were successfully exercised through Swagger UI while the application was running in Docker.
 
+
 ## 7. Final Conclusion
 
-The SlayFirst REST API successfully passed eight automated tests using Jest and Supertest, as well as six manual API endpoint tests using Swagger UI in a Docker environment.
+The SlayFirst REST API successfully passed twelve automated tests using Jest and Supertest, as well as six manual API endpoint tests using Swagger UI in a Docker environment.
 
 Testing verified the core booking functionality, including service retrieval, appointment availability, booking creation, date-based booking retrieval, rescheduling and cancellation.
 
